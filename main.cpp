@@ -1,14 +1,26 @@
-#include <bits/stdc++.h>
+#include <cstdlib>
+#include <iostream>
+#include <sstream>
+#include <string>
 using namespace std;
 
 // The machine has 4096 bytes of RAM. The first line of input is the size of the ROM
 // in bytes (loaded at 0x200). Each later line is one hex address.
 
 string region(long addr, long romLen) {
-    // TODO: INTERPRETER, FONT, ROM, FREE or INVALID, as described in the exercise.
+    
     (void)addr;
     (void)romLen;
-    return "";
+        if (addr >= 0x050 && addr <= 0x09F)
+        return "FONT";
+
+    if (addr < 0x200)
+        return "INTERPRETER";
+
+    if (addr < 0x200 + romLen)
+        return "ROM";
+
+    return "FREE";
 }
 
 int main() {
