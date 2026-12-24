@@ -8,10 +8,11 @@ using namespace std;
 // in bytes (loaded at 0x200). Each later line is one hex address.
 
 string region(long addr, long romLen) {
-    
-    (void)addr;
-    (void)romLen;
-        if (addr >= 0x050 && addr <= 0x09F)
+
+    if (addr < 0x000 || addr > 0xFFF)
+        return "INVALID";
+
+    if (addr >= 0x050 && addr <= 0x09F)
         return "FONT";
 
     if (addr < 0x200)
